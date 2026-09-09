@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenSCAD Web Customizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <!-- Font Awesome für Unicode-Icon-Preview -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 OpenSCAD Web Customizer</h1>
+
+        <div id="loading">Designs werden geladen...</div>
+
+        <div id="app" style="display:none;">
+            <!-- Design Gallery -->
+            <div id="gallery-section" class="section">
+                <div class="gallery-header">
+                    <h2>🎨 Design Galerie</h2>
+                    <button id="upload-btn" class="btn-secondary">⬆️ Modell hinzufügen</button>
+                </div>
+                <div id="gallery-grid" class="gallery-grid"></div>
+            </div>
+
+            <!-- Upload Modal -->
+            <div id="upload-modal" class="modal-overlay" style="display:none;">
+                <div class="modal-box">
+                    <h3>📐 .scad Modell hochladen</h3>
+                    <div id="upload-form">
+                        <label for="upload-file">Datei (.scad):</label>
+                        <input type="file" id="upload-file" accept=".scad">
+                        <label for="upload-name">Design-Name (optional, sonst Dateiname):</label>
+                        <input type="text" id="upload-name" placeholder="z.B. Mein_Modell">
+                        <div id="upload-status" class="upload-status"></div>
+                        <div class="modal-actions">
+                            <button id="upload-cancel" class="btn-secondary">Abbrechen</button>
+                            <button id="upload-submit" class="btn-primary">Hochladen</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customizer Panel -->
+            <div id="customizer-panel" style="display:none;">
+                <div id="main-layout" class="layout">
+                    <!-- Linke Spalte: Parameter Formular -->
+                    <div class="left-panel">
+                        <div id="params-section" class="section">
+                            <div class="design-header">
+                                <button id="back-to-gallery" class="btn-small">← Galerie</button>
+                                <h2 id="design-name"></h2>
+                            </div>
+
+                            <!-- Presets -->
+                            <div id="preset-row" class="preset-bar" style="display:none;">
+                                <label>Presets:</label>
+                                <select id="preset-select">
+                                    <option value="">— wählen —</option>
+                                </select>
+                                <button id="preset-load-btn" class="btn-small" disabled>📂 Laden</button>
+                                <button id="preset-save-btn" class="btn-small">💾 Speichern</button>
+                                <button id="preset-delete-btn" class="btn-small btn-danger" disabled>🗑️</button>
+                            </div>
+
+                            <form id="params-form"></form>
+
+                            <div class="btn-row">
+                                <button id="preview-btn" class="btn-secondary">🖼️ Vorschau aktualisieren</button>
+                                <button id="render-btn" class="btn-primary">📦 STL generieren</button>
+                            </div>
+                        </div>
+
+                        <!-- Status / Download -->
+                        <div id="status-section" class="section" style="display:none;">
+                            <div id="status"></div>
+                            <div id="progress-bar"><div id="progress-fill"></div></div>
+                            <div id="download-area"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rechte Spalte: Preview + 3D Viewer -->
+                    <div class="right-panel">
+                        <div id="preview-section" class="section">
+                            <h3>Vorschau</h3>
+                            <div id="preview-container">
+                                <img id="preview-img" src="" alt="Preview" style="display:none;">
+                                <div id="preview-placeholder">Wähle ein Design und klicke "Vorschau aktualisieren"</div>
+                            </div>
+                            <div id="preview-loading" style="display:none;">Vorschau wird gerendert...⏳</div>
+                        </div>
+
+                        <div id="viewer-section" class="section" style="display:none;">
+                            <h3>3D-Ansicht</h3>
+                            <div id="viewer-container"></div>
+                            <div id="viewer-info">Mausrad = Zoomen · Linksklick = Drehen · Rechtsklick = Verschieben</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
