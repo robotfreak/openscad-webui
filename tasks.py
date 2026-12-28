@@ -23,9 +23,11 @@ celery_app.conf.update(
 )
 
 
-OUTPUT_DIR = Path("/app/output")
-PREVIEW_DIR = Path("/app/preview")
-DESIGNS_DIR = Path("/app/designs")
+# Same folders as in app.py, in the container as well as in a plain checkout
+BASE_DIR = Path(__file__).resolve().parent
+OUTPUT_DIR = BASE_DIR / "output"
+PREVIEW_DIR = BASE_DIR / "preview"
+DESIGNS_DIR = BASE_DIR / "designs"
 
 
 @celery_app.task(bind=True)
